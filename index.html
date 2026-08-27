@@ -181,9 +181,15 @@ const RISK_LABELS = { green:"Bajo", yellow:"Moderado", orange:"Medio-alto", red:
 
 const map = L.map('map', { worldCopyJump:true }).setView([30,-30], 3);
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-  maxZoom: 19
+// Esri World Dark Gray — gratuito, sin API key
+// URL usa {z}/{y}/{x} (y antes de x), distinto a Leaflet estándar
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &middot; Esri, HERE, DeLorme, MapmyIndia',
+  maxZoom: 16,
+}).addTo(map);
+// Capa de etiquetas (ciudades, países, etc.)
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 16, opacity: 0.85,
 }).addTo(map);
 
 function money(n){ return n==null ? "-" : "$" + n.toLocaleString('en-US'); }
